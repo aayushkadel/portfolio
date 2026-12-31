@@ -1,1 +1,360 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aayush Kadel | Curriculum Vitae</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --highlight: #2563eb;
+      --border: #e2e8f0;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.58;
+      padding: 40px 20px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      max-width: 840px;
+      margin: 0 auto 16px auto;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-print {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-print:hover {
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+    }
+
+    .cv-container {
+      max-width: 840px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 48px 54px;
+      box-shadow: 0 4px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    header {
+      border-bottom: 2px solid var(--text-primary);
+      padding-bottom: 22px;
+      margin-bottom: 28px;
+    }
+
+    header h1 {
+      font-size: 2.25rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--text-primary);
+    }
+
+    header .tagline {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--highlight);
+      margin-top: 6px;
+    }
+
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .contact-bar a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .contact-bar a:hover {
+      color: var(--highlight);
+      text-decoration: underline;
+    }
+
+    .contact-bar .sep {
+      color: #cbd5e1;
+      user-select: none;
+    }
+
+    section {
+      margin-bottom: 26px;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+
+    .summary {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .entry {
+      margin-bottom: 18px;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .entry-title {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .entry-org {
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .entry-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .entry-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      margin-bottom: 6px;
+    }
+
+    ul.bullets {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    ul.bullets li {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    ul.bullets li strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .achievement-box {
+      background: #f8fafc;
+      border-left: 3px solid var(--highlight);
+      padding: 12px 16px;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 14px;
+    }
+
+    .achievement-box .ach-title {
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+
+    .achievement-box p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 165px 1fr;
+      gap: 8px 16px;
+      font-size: 0.92rem;
+    }
+
+    .skill-cat {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .skill-list {
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 640px) {
+      .cv-container {
+        padding: 28px 22px;
+      }
+      .skills-grid {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .toolbar {
+        display: none;
+      }
+      .cv-container {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <button class="btn-print" onclick="window.print()">Download / Print PDF</button>
+  </div>
+
+  <div class="cv-container">
+    <header>
+      <h1>Aayush Kadel</h1>
+      <div class="tagline">Founder &bull; Cyber Risk & Autonomous Security &bull; Cybersecurity and Digital Forensics Undergraduate</div>
+      <div class="contact-bar">
+        <span>Kathmandu, Nepal</span>
+        <span class="sep">|</span>
+        <a href="mailto:hello.aayushkadel@gmail.com">hello.aayushkadel@gmail.com</a>
+        <span class="sep">|</span>
+        <a href="https://linkedin.com/in/aayush-kadel-775a07405" target="_blank">linkedin.com/in/aayush-kadel-775a07405</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Profile</h2>
+      <p class="summary">
+        Commercial founder and Cybersecurity and Digital Forensics undergraduate with a track record of raising non-dilutive funding from scratch to design and deploy working hardware. Currently building an <strong>autonomous offensive security and cyber underwriting platform</strong> for the London insurance market. The system deploys open-weight models directly inside an organisation's private infrastructure with zero external API calls, continuously probing internal networks and codebases until vulnerabilities are found, patched, and verified for cyber underwriters.
+      </p>
+    </section>
+
+    <section>
+      <h2>Key Achievement</h2>
+      <div class="achievement-box">
+        <div class="ach-title">Raised $5,000 to Build a Custom Robotic Actuator Deployed at Softwarica College</div>
+        <p>
+          Independently pitched stakeholders and secured <strong>$5,000 USD</strong> to design, machine, and assemble a custom robotic actuator from scratch. Delivered the completed unit into active operation at the <strong>Robotics Laboratory of Softwarica College (Kathmandu, Nepal)</strong>, where it is currently used for live student experimentation and lab work.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Ventures &amp; Engineering Experience</h2>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div>
+            <span class="entry-title">Founder &amp; Commercial Lead</span>
+            <span class="entry-org">| Sovereign Cyber Risk &amp; Red-Teaming AI (Stealth)</span>
+          </div>
+          <span class="entry-date">2026 to Present</span>
+        </div>
+        <div class="entry-sub">London Specialty &amp; Cyber Insurance Market</div>
+        <ul class="bullets">
+          <li><strong>Product Thesis:</strong> Building an air-gapped red-teaming engine powered by locally hosted open-weight models trained inside the client's own environment. Autonomous agents continuously test internal APIs, permissions, and codebases, generating verified patches without sending sensitive telemetry to external cloud providers.</li>
+          <li><strong>Underwriting Value:</strong> Translating continuous internal penetration testing and patch verification into live cryptographic risk scores for Lloyd's cyber underwriters, replacing static security questionnaires.</li>
+          <li><strong>Team &amp; Market Discovery:</strong> Engaging London cyber underwriters and specialty brokers on portfolio risk gaps whilst assembling frontier AI engineering talent for technical execution.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div>
+            <span class="entry-title">Project Lead &amp; Hardware Builder</span>
+            <span class="entry-org">| Robotic Actuator Initiative</span>
+          </div>
+          <span class="entry-date">2025 to 2026</span>
+        </div>
+        <div class="entry-sub">Softwarica College of IT &amp; E-Commerce, Kathmandu, Nepal</div>
+        <ul class="bullets">
+          <li><strong>Fundraising &amp; Pitching:</strong> Raised <strong>$5,000</strong> in project capital by presenting technical specifications, budget discipline, and practical lab utility to institutional backers.</li>
+          <li><strong>End-to-End Engineering:</strong> Built the mechanical assembly, motor control firmware, and calibration routines from first principles at a fraction of commercial off-the-shelf hardware costs.</li>
+          <li><strong>Institutional Deployment:</strong> Handed over a reliable, production-ready actuator now actively used inside the Softwarica College engineering laboratory.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="entry-header">
+          <div>
+            <span class="entry-title">Cybersecurity and Digital Forensics (Undergraduate)</span>
+            <span class="entry-org">Coventry University | Delivered by Softwarica College of IT &amp; E-Commerce</span>
+          </div>
+          <span class="entry-date">2025 to 2028</span>
+        </div>
+        <div class="entry-sub">Kathmandu, Nepal</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Technical &amp; Commercial Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-cat">Security</div>
+        <div class="skill-list">Digital forensics</div>
+
+        <div class="skill-cat">Commercial</div>
+        <div class="skill-list">Fundraising, stakeholder pitching, market discovery.</div>
+      </div>
+    </section>
+  </div>
+
+</body>
+</html>
